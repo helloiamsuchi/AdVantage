@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign Calendar — AdVantage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body data-page="calendar" class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div id="layout"></div>
+  <div class="lg:pl-64">
+    <main class="min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl  max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+  <div class="flex flex-col gap-1"><h1 class="font-headline text-headline-lg text-balance">Campaign Calendar</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Schedule and timelines across all retail media channels.</p></div>
+  <a href="discover.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 shrink-0"><span class="material-symbols-outlined text-title-lg text-tangerine-accent" aria-hidden="true">add_circle</span>Book New Slot</a>
+</header>
+<section aria-label="Calendar controls" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+  <div class="flex items-center gap-3"><button id="prev" type="button" aria-label="Previous month" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center hover:bg-light-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span></button><h2 id="month" class="font-title text-title-lg min-w-[160px] text-center"></h2><button id="next" type="button" aria-label="Next month" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center hover:bg-light-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span></button></div>
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by channel"><button type="button" data-channel="all" class="channel px-3 py-1.5 rounded-full font-label text-label-md">All Channels</button><button type="button" data-channel="Website" class="channel px-3 py-1.5 rounded-full font-label text-label-md">Website</button><button type="button" data-channel="Mobile App" class="channel px-3 py-1.5 rounded-full font-label text-label-md">Mobile App</button><button type="button" data-channel="In-Store" class="channel px-3 py-1.5 rounded-full font-label text-label-md">In-Store</button></div>
+  <div class="flex flex-wrap gap-gutter-md"><span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-success-badge"></span>Confirmed</span><span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Pending</span><span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-tangerine-accent"></span>Milestone</span></div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
+  <section aria-label="Monthly campaign calendar" class="xl:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <div class="grid grid-cols-7 bg-light-surface-container-low border-b border-light-outline-variant text-center py-2.5 font-label text-label-md text-light-on-surface-variant"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div id="grid" class="grid grid-cols-7 gap-px bg-light-outline-variant"></div>
+  </section>
+  <aside class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+    <div class="border-b border-light-outline-variant pb-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant">Selected Date</span><h2 id="day-title" class="font-title text-title-lg"></h2></div>
+    <div id="day-events" class="flex flex-col gap-3"></div>
+    <a href="tracker.html" class="font-label text-label-md text-light-primary hover:underline inline-flex items-center gap-1 pt-gutter-sm border-t border-light-outline-variant">View Booking Tracker<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+  </aside>
+</div>
+<section aria-label="Campaign timelines" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md"><h2 id="list-title" class="font-title text-title-lg"></h2><ol id="list" class="divide-y divide-light-outline-variant"></ol></section>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

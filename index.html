@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Dashboard — AdVantage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body data-page="dashboard" class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div id="layout"></div>
+  <div class="lg:pl-64">
+    <main class="min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl  max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+  <div class="flex flex-col gap-1"><h1 class="font-headline text-headline-lg text-balance">Welcome back, Meera!</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Manage your multi-retailer advertising slots and festive campaign bookings in one place.</p></div>
+  <a href="discover.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 shrink-0"><span class="material-symbols-outlined text-title-lg text-tangerine-accent" aria-hidden="true">add_circle</span>Create New Campaign</a>
+</header>
+<section id="metrics" aria-label="Campaign metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md"></section>
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+  <article id="campaign-card" class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md"></article>
+  <article id="attention-card" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md"></article>
+</section>
+<section class="flex flex-col gap-gutter-sm">
+  <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Recent Booking Activity</h2><a href="tracker.html" class="font-label text-label-md text-light-primary hover:underline">View All Bookings</a></div>
+  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="bg-light-surface-container-low border-b border-light-outline-variant"><tr><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Retailer</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Channel &amp; Placement</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Dates</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Amount</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Last Updated</th></tr></thead><tbody id="activity" class="divide-y divide-light-outline-variant"></tbody></table></div>
+</section>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

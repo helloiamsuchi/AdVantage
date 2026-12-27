@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover &amp; Compare Slots — AdVantage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body data-page="discover" class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div id="layout"></div>
+  <div class="lg:pl-64">
+    <main class="min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl pb-56 lg:pb-36 max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+  <div class="flex flex-col gap-1"><h1 class="font-headline text-headline-lg text-balance">Discover &amp; Compare Advertising Slots</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Compare retail media placements across partners and build your campaign within your ₹30,000 budget.</p></div>
+  <div class="flex items-center gap-2 px-3 py-2 rounded-md bg-tangerine-container text-on-tangerine-container shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span><span class="font-label text-label-md">Campaign Budget: ₹30,000</span></div>
+</header>
+<div id="warning" hidden role="alert" class="p-gutter-md rounded-md bg-light-error-container border border-error-bright/40 text-light-on-error-container flex items-start justify-between gap-gutter-sm">
+  <div class="flex items-start gap-3"><span class="material-symbols-outlined text-error-bright text-headline-md" aria-hidden="true">error</span><div><p id="warning-title" class="font-label text-label-lg"></p><p id="warning-text" class="font-body text-body-md"></p></div></div>
+  <button id="warning-close" type="button" aria-label="Dismiss warning" class="p-1"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
+</div>
+<section aria-label="Slot filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end">
+  <label class="flex flex-col gap-1.5"><span class="font-label text-label-md">Retailer</span><select id="f-retailer" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option value="all">All Retailers</option><option value="Retailer A">Retailer A</option><option value="Retailer B">Retailer B</option><option value="Retailer C">Retailer C</option><option value="Retailer D">Retailer D</option><option value="Retailer E">Retailer E</option></select></label>
+  <label class="flex flex-col gap-1.5"><span class="font-label text-label-md">Channel</span><select id="f-channel" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option value="all">All Channels</option><option value="Website">Website</option><option value="Mobile App">Mobile App</option><option value="In-Store">In-Store</option></select></label>
+  <label class="flex flex-col gap-1.5"><span class="font-label text-label-md">Max Price</span><select id="f-price" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option value="all">Any Price</option><option value="10000">Up to ₹10,000</option><option value="8000">Up to ₹8,000</option></select></label>
+  <label class="flex flex-col gap-1.5"><span class="font-label text-label-md">Availability</span><select id="f-availability" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option value="all">All Statuses</option><option value="Available">Available Only</option><option value="Unavailable">Unavailable Only</option></select></label>
+  <button id="reset-filters" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-md hover:bg-light-surface-container">Reset Filters</button>
+</section>
+<section aria-label="Advertising slots" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="bg-light-surface-container-low border-b border-light-outline-variant"><tr><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Select</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Retailer</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Channel</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Advertising Placement</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Available Dates</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Price</th><th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Availability</th></tr></thead><tbody id="slots" class="divide-y divide-light-outline-variant"></tbody></table></section>
+<div class="fixed bottom-4 left-0 lg:left-64 right-0 z-20 px-gutter-md md:px-gutter-lg lg:px-gutter-xl pointer-events-none">
+  <section aria-label="Selection summary" class="max-w-7xl mx-auto pointer-events-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md lg:p-gutter-lg shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+    <div class="flex flex-col gap-2 flex-1 max-w-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2"><span id="count" class="font-label text-label-lg"></span><span id="remaining" class="font-label text-label-md text-success tabular-nums"></span></div>
+      <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden"><div id="bar" class="h-full bg-tangerine-accent rounded-full"></div></div>
+    </div>
+    <div class="flex items-center justify-between lg:justify-end gap-gutter-lg">
+      <div class="flex flex-col lg:items-end"><span class="font-body text-body-sm text-light-on-surface-variant">Estimated Total</span><span id="total" class="font-headline text-headline-lg text-light-primary tabular-nums"></span></div>
+      <a id="continue" href="brief.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">Continue to Booking<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </section>
+</div>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/discover.js"></script>
+</body>
+</html>

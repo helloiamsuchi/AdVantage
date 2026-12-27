@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign Brief &amp; Booking — AdVantage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body data-page="brief" class="bg-light-surface text-light-on-surface font-body min-h-screen antialiased">
+  <div id="layout"></div>
+  <div class="lg:pl-64">
+    <main class="min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl  max-w-7xl mx-auto w-full flex flex-col gap-gutter-lg">
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+  <div class="flex flex-col gap-1"><a href="discover.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline w-fit mb-1"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>Back to Slot Marketplace</a><h1 class="font-headline text-headline-lg text-balance">Campaign Brief &amp; Booking</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Submit one unified campaign brief. It goes to every selected retailer team.</p></div>
+  
+</header>
+<div id="success" hidden role="status" class="p-gutter-lg rounded-md bg-success-container border border-success-badge/40 text-on-success-container flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+  <div class="flex items-start gap-3"><span class="material-symbols-outlined text-success-badge text-headline-md" aria-hidden="true">check_circle</span><div><h2 class="font-title text-title-md">Campaign Booking Request Sent!</h2><p class="font-body text-body-md">Your brief has been sent to the selected retailer teams. You do not need to contact any retailer separately.</p></div></div>
+  <a href="tracker.html" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded bg-success text-on-success font-label text-label-md shrink-0">Track Booking Status<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+</div>
+<p id="error" hidden role="alert" class="p-gutter-md rounded-md bg-light-error-container text-light-on-error-container font-body text-body-md"></p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+  <form id="brief-form" class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+    <h2 class="font-title text-title-lg">Campaign Details</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <label class="flex flex-col gap-1.5 sm:col-span-2"><span class="font-label text-label-md">Campaign Name</span><input id="name" required maxlength="80" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></label>
+      <label class="flex flex-col gap-1.5 "><span class="font-label text-label-md">Campaign Objective</span><select id="objective" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"><option>Festive Sales Boost</option><option>Brand Awareness</option><option>New Product Launch</option><option>In-Store Footfall</option></select></label>
+      <label class="flex flex-col gap-1.5 "><span class="font-label text-label-md">Total Campaign Budget</span><input readonly value="₹30,000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></label>
+      <label class="flex flex-col gap-1.5 "><span class="font-label text-label-md">Campaign Start Date</span><input id="start" type="date" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></label>
+      <label class="flex flex-col gap-1.5 "><span class="font-label text-label-md">Campaign End Date</span><input id="end" type="date" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></label>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <span class="font-label text-label-md">Creative Assets Upload (optional)</span>
+      <label class="w-full border-2 border-dashed border-light-outline-variant rounded-md p-gutter-lg bg-light-surface-container-low hover:border-light-primary flex flex-col items-center gap-2 text-center cursor-pointer focus-within:border-light-primary">
+        <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">cloud_upload</span>
+        <span id="file-label" class="font-label text-label-md">Click to attach a creative pack (JPG, PNG, PDF, or ZIP)</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Demo only: the file name is saved, the file is not uploaded</span>
+        <input id="file" type="file" accept=".jpg,.jpeg,.png,.pdf,.zip" class="sr-only">
+      </label>
+    </div>
+    <label class="flex flex-col gap-1.5 "><span class="font-label text-label-md">Campaign Description &amp; Placement Notes</span><textarea id="description" rows="3" maxlength="600" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea></label>
+  </form>
+  <aside class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Selected Slots</h2><a href="discover.html" class="font-label text-label-md text-light-primary hover:underline">Edit</a></div>
+    <ul id="summary" class="divide-y divide-light-outline-variant"></ul>
+    <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-2">
+      <div class="flex justify-between font-body text-body-md"><span class="text-light-on-surface-variant">Platform Coordination Fee</span><span class="text-success">₹0 (Free)</span></div>
+      <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant"><span class="font-title text-title-md">Final Cost Summary</span><span id="total" class="font-headline text-headline-md text-light-primary tabular-nums"></span></div>
+    </div>
+    <button id="submit" type="submit" form="brief-form" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"><span class="material-symbols-outlined text-title-md text-tangerine-accent" aria-hidden="true">send</span><span id="submit-label">Submit Campaign Request</span></button>
+  </aside>
+</div>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/brief.js"></script>
+</body>
+</html>
